@@ -1,0 +1,166 @@
+:root {
+  color: #15243b;
+  background: #eef3f9;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  background: #eef3f9;
+}
+
+.shell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 32px;
+  color: #fff;
+  background: #1261a8;
+  box-shadow: 0 2px 10px rgb(12 48 88 / 18%);
+}
+
+.shell__brand, .shell__user, .shell__brand > div {
+  display: flex;
+  align-items: center;
+}
+
+.shell__brand { gap: 12px; }
+.shell__brand-mark, .shell__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-weight: 800;
+}
+.shell__brand-mark { color: #1261a8; background: #fff; }
+.shell__brand > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+.shell__brand strong { font-size: 17px; letter-spacing: .01em; }
+.shell__brand span:last-child { color: #b9d8f4; font-size: 11px; }
+.shell__account-wrap { position: relative; }
+.shell__user { gap: 9px; padding: 6px 8px; color: #fff; border: 0; border-radius: 8px; background: transparent; cursor: pointer; font-size: 13px; }
+.shell__user:hover { background: rgb(255 255 255 / 12%); }
+.shell__avatar { background: #2e80c4; font-size: 12px; }
+.shell__status { color: #c7e7d5; font-size: 11px; }
+.shell__chevron { margin-left: 2px; color: #c2dcef; font-size: 15px; }
+.shell__account-menu { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; width: 170px; padding: 6px; border: 1px solid #d6e1ed; border-radius: 8px; background: #fff; box-shadow: 0 10px 24px rgb(22 53 86 / 18%); }
+.shell__account-menu button { display: block; width: 100%; padding: 9px 10px; color: #36516e; border: 0; border-radius: 5px; background: transparent; cursor: pointer; font-size: 12px; text-align: left; }
+.shell__account-menu button:hover { color: #1765a5; background: #eef6fc; }
+.shell__body { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 72px); }
+.shell__sidebar { padding: 28px 16px; color: #c1ccdb; background: #172a43; }
+.shell__sidebar-label { margin: 0 12px 14px; color: #7389a4; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.shell__main { width: min(100%, 1440px); padding: 24px 32px 48px; margin: 0 auto; }
+.shell__breadcrumb { margin-bottom: 16px; color: #71839a; font-size: 12px; text-transform: capitalize; }
+.shell__hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; margin-bottom: 22px; color: #fff; border-radius: 12px; background: linear-gradient(110deg, #153e72, #1b6eaf); box-shadow: 0 8px 20px rgb(24 64 111 / 18%); }
+.shell__eyebrow { margin: 0 0 7px; color: #9dcaf1; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.shell__hero h1 { margin: 0; color: #fff; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 38px); font-weight: 500; }
+.shell__hero p:last-child { max-width: 580px; margin: 8px 0 0; color: #d0e3f5; font-size: 13px; line-height: 1.55; }
+.shell__destination-badge { min-width: 180px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / 23%); border-radius: 9px; background: rgb(255 255 255 / 10%); }
+.shell__destination-badge span, .shell__destination-badge strong { display: block; }
+.shell__destination-badge span { color: #b9d8f4; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.shell__destination-badge select { width: 100%; padding: 5px 7px; margin-top: 6px; color: #fff; border: 1px solid rgb(255 255 255 / 35%); border-radius: 4px; background: rgb(255 255 255 / 12%); font-size: 15px; font-weight: 700; }
+.shell__destination-badge select option { color: #294a70; background: #fff; }
+.shell__destination-set { padding: 5px 7px; margin-top: 7px; color: #fff; border: 1px solid rgb(255 255 255 / 35%); border-radius: 4px; background: rgb(255 255 255 / 12%); cursor: pointer; font-size: 10px; font-weight: 700; }
+.shell__destination-set:hover { background: rgb(255 255 255 / 22%); }
+.shell__grid { display: grid; gap: 22px; margin-bottom: 22px; }
+.shell__grid--wide { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); }
+.shell__grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shell__remote-card { min-width: 0; overflow: hidden; border: 1px solid #dce5ef; border-radius: 11px; background: #fff; box-shadow: 0 3px 12px rgb(38 64 93 / 6%); }
+.shell__remote-card > .application, .shell__remote-card > .destination-mfe, .shell__remote-card > .weather-mfe, .shell__remote-card > .attractions-mfe, .shell__remote-card > .itinerary-mfe, .shell__remote-card > .profile-mfe { min-height: 100%; }
+.shell__loading { padding: 24px; color: #71839a; font-size: 13px; }
+.shell__home { padding: 28px; }
+.shell__home-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.shell__home-heading h2 { margin: 0; color: #173b68; font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+.shell__home-heading p:last-child { margin: 7px 0 0; color: #7b8da0; font-size: 13px; }
+.shell__home-destination { min-width: 220px; padding: 14px 16px; border: 1px solid #dce7f0; border-radius: 8px; background: #f7fafc; }
+.shell__home-destination span, .shell__home-destination strong, .shell__home-destination small { display: block; }
+.shell__home-destination span { color: #8393a4; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.shell__home-destination strong { margin-top: 7px; color: #1765a5; font-size: 18px; }
+.shell__home-destination small { margin-top: 3px; color: #8495a7; font-size: 10px; }
+.shell__summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 30px 0 24px; }
+.shell__summary-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 132px; padding: 16px; color: #294a70; border: 1px solid #dce6ef; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; transition: border-color .15s, transform .15s; }
+.shell__summary-card:hover { border-color: #72afd6; transform: translateY(-2px); }
+.shell__summary-icon { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 16px; color: #1765a5; border-radius: 6px; background: #e9f4fb; font-size: 16px; }
+.shell__summary-card strong { font-size: 13px; }
+.shell__summary-card small { margin-top: 5px; color: #8494a5; font-size: 10px; }
+.shell__summary-arrow { position: absolute; right: 15px; bottom: 14px; color: #70a8ce; }
+.shell__continue { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px; border: 1px solid #d8e7f2; border-radius: 9px; background: #f2f8fc; }
+.shell__continue > div { display: flex; align-items: center; gap: 12px; }
+.shell__continue-mark { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; border-radius: 50%; background: #2780c5; }
+.shell__continue strong { color: #254b72; font-size: 13px; }
+.shell__continue p { margin: 4px 0 0; color: #7d8fa1; font-size: 11px; }
+.shell__continue button { padding: 9px 12px; color: #fff; border: 0; border-radius: 5px; background: #1765a5; cursor: pointer; font-size: 11px; font-weight: 700; }
+.shell__continue button span { margin-left: 5px; }
+.shell__recent { margin-top: 28px; }
+.shell__recent-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.shell__recent-heading h3 { margin: 0; color: #294a70; font-family: Georgia, serif; font-size: 19px; font-weight: 500; }
+.shell__recent-heading > span { color: #8494a5; font-size: 10px; }
+.shell__recent-empty { padding: 16px; margin: 0; color: #7d8fa1; border: 1px dashed #cbdbe7; border-radius: 7px; background: #f8fbfd; font-size: 11px; }
+.shell__recent-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.shell__recent-card { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px; border: 1px solid #dce6ef; border-radius: 7px; background: #fff; }
+.shell__recent-icon { display: grid; place-items: center; width: 30px; height: 30px; color: #1765a5; border-radius: 6px; background: #e8f3fb; font-size: 9px; font-weight: 800; }
+.shell__recent-card > div:nth-child(2) { min-width: 0; }
+.shell__recent-card strong, .shell__recent-card small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell__recent-card strong { color: #294a70; font-size: 11px; }
+.shell__recent-card small { margin-top: 3px; color: #8595a5; font-size: 9px; }
+.shell__recent-card button { grid-column: 1 / -1; padding: 6px 7px; color: #1765a5; border: 1px solid #bad5eb; border-radius: 4px; background: #f3f9fe; cursor: pointer; font-size: 9px; font-weight: 700; }
+.shell__recent-card button:hover { color: #fff; background: #1765a5; }
+.shell__remote-card--active { min-height: 260px; }
+.shell__trips { padding: 28px; }
+.shell__trips-heading h2 { margin: 0; color: #173b68; font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+.shell__trips-heading > p:last-child { margin: 7px 0 24px; color: #7b8da0; font-size: 13px; }
+.shell__trip-controls { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.shell__trip-controls input { flex: 1; max-width: 320px; padding: 9px 11px; border: 1px solid #d8e2ed; border-radius: 5px; outline: none; font-size: 11px; }
+.shell__filter { padding: 8px 9px; color: #71839a; border: 0; border-radius: 5px; background: transparent; cursor: pointer; font-size: 10px; }
+.shell__filter--active { color: #1765a5; background: #e8f3fb; font-weight: 700; }
+.shell__trip-list { display: grid; gap: 12px; }
+.shell__trip-card { position: relative; padding: 17px; border: 1px solid #dce6ef; border-radius: 8px; background: #fff; }
+.shell__trip-card h3 { margin: 7px 0 4px; color: #244b75; font-size: 16px; }
+.shell__trip-card p { margin: 0; color: #7d8fa1; font-size: 11px; }
+.shell__trip-status { padding: 4px 7px; color: #347a55; border-radius: 4px; background: #edf8f0; font-size: 9px; font-weight: 700; }
+.shell__trip-actions { display: flex; gap: 7px; margin-top: 14px; }
+.shell__trip-actions button { padding: 7px 10px; color: #1765a5; border: 1px solid #bcd8eb; border-radius: 5px; background: #f5fafe; cursor: pointer; font-size: 10px; font-weight: 700; }
+.shell__trip-actions button:last-child { color: #fff; border-color: #1765a5; background: #1765a5; }
+.shell__trip-details { display: grid; gap: 4px; padding-top: 13px; margin-top: 13px; border-top: 1px solid #e7eef4; color: #6e8398; font-size: 11px; }
+
+@media (max-width: 1050px) {
+  .shell__grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shell__header { padding: 0 16px; }
+  .shell__user > span:not(.shell__avatar) { display: none; }
+  .shell__body { display: block; }
+  .shell__sidebar { padding: 14px 12px; }
+  .shell__main { padding: 18px 14px 32px; }
+  .shell__hero { align-items: flex-start; flex-direction: column; padding: 20px; }
+  .shell__destination-badge { width: 100%; }
+  .shell__grid--wide, .shell__grid--three { grid-template-columns: 1fr; }
+  .shell__home { padding: 20px; }
+  .shell__home-heading { flex-direction: column; }
+  .shell__home-destination { width: 100%; }
+  .shell__summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shell__continue { align-items: flex-start; flex-direction: column; }
+  .shell__recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shell__trip-controls { align-items: stretch; flex-direction: column; }
+  .shell__trip-controls input { max-width: none; }
+}
